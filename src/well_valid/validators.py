@@ -38,7 +38,14 @@ def classify_well(w_pct: float) -> str:
 
 def check_mode(p_res: float, p_bhp: float):
     """Определяет статус режима по депрессии (if-elif-else)."""
+
+    # Проверка согласованности давлений
+    if p_bhp >= p_res + 2.0:
+        print("Ошибка: забойное давление слишком велико относительно пластового.")
+        return "ошибка", None
+
     drawdown = p_res - p_bhp  # депрессия на пласт, МПа
+
     if abs(drawdown) <= 0.5:
         return "нулевая", drawdown
     elif drawdown < 0:
